@@ -1,0 +1,36 @@
+
+DROP DATABASE IF EXISTS bandischool;
+CREATE DATABASE bandischool ;
+USE bandischool;
+ 
+CREATE TABLE tipo_clase (
+    id_tipo INT PRIMARY KEY,
+    nombre  VARCHAR(30) NOT NULL
+);
+ 
+CREATE TABLE estado (
+    id_estado INT PRIMARY KEY,
+    nombre    VARCHAR(30) NOT NULL
+);
+ 
+CREATE TABLE alumno (
+    rut      VARCHAR(12) PRIMARY KEY,
+    nombre   VARCHAR(100) NOT NULL,
+    telefono INT NOT NULL 
+);
+ 
+CREATE TABLE clase (
+    codigo        CHAR(8) PRIMARY KEY,
+    fecha         DATE NOT NULL,
+    duracion      INT NOT NULL CHECK (duracion BETWEEN 1 AND 4),
+    id_tipo       INT NOT NULL,
+    id_estado     INT NOT NULL,
+    rut_alumno    VARCHAR(12) NOT NULL,
+    tipo_guitarra VARCHAR(20),
+    modalidad     VARCHAR(20),
+    nivel         VARCHAR(20),
+    sala_practica BOOLEAN,
+    FOREIGN KEY (id_tipo) REFERENCES tipo_clase (id_tipo),
+    FOREIGN KEY (id_estado) REFERENCES estado (id_estado),
+    FOREIGN KEY (rut_alumno) REFERENCES alumno (rut)
+);
