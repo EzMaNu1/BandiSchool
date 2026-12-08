@@ -15,11 +15,7 @@ public interface ClaseDAO {
 
     void eliminar(String codigo) throws PersistenciaException;
 
-    Clase buscarPorCodigo(String codigo) throws PersistenciaException;
 
-    int contarPorAlumno(String rut) throws PersistenciaException;
-
-    int contarPorTipoExcluyendoEstado(String tipo, String estadoExcluido) throws PersistenciaException;
 
 
 }

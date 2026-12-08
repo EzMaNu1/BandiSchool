@@ -15,5 +15,5 @@ public interface AlumnoDAO {
 
     void eliminar(String rut) throws PersistenciaException;
 
-    Alumno buscarPorRut(String rut) throws PersistenciaException;
+
 }
