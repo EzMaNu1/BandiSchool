@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface ClaseDAO {
 
-    List<Clase> obtenerTodos() throws PersistenciaException;
+    List<Clase> listar() throws PersistenciaException;
 
     void insertar(Clase clase) throws PersistenciaException;
 

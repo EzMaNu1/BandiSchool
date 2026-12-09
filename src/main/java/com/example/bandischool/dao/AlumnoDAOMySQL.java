@@ -13,7 +13,7 @@ import java.util.List;
 public class AlumnoDAOMySQL implements AlumnoDAO{
 
     @Override
-    public List<Alumno> obtenerTodos() throws PersistenciaException {
+    public List<Alumno> listar() throws PersistenciaException {
         try (Connection con = ConexionBD.getConnection()){
             String sql = "SELECT * FROM ALUMNO";
             try (PreparedStatement ps = con.prepareStatement(sql)){

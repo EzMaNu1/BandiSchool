@@ -16,7 +16,7 @@ import java.util.List;
 public class ClaseDAOMySQL implements ClaseDAO{
 
     @Override
-    public List<Clase> obtenerTodos() throws PersistenciaException {
+    public List<Clase> listar() throws PersistenciaException {
         try (Connection con = ConexionBD.getConnection()){
             String sql = "SELECT * FROM CLASE";
             try (PreparedStatement ps = con.prepareStatement(sql)){

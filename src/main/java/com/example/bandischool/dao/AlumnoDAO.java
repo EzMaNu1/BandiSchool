@@ -7,9 +7,9 @@ import java.util.List;
 
 public interface AlumnoDAO {
 
-    List<Alumno> obtenerTodos() throws PersistenciaException;
+    List<Alumno> listar() throws PersistenciaException; // corresponde al listar
 
-    void insertar(Alumno alumno) throws PersistenciaException;
+    void insertar(Alumno nuevo) throws PersistenciaException; // corresponde al agregar
 
     void actualizar(Alumno alumno) throws PersistenciaException;
 
