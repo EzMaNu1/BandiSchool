@@ -7,13 +7,13 @@ import java.util.List;
 
 public interface AlumnoDAO {
 
-    List<Alumno> listar() throws PersistenciaException; // corresponde al listar
+    List<Alumno> listar() throws SQLException; // corresponde al listar
 
-    void insertar(Alumno nuevo) throws PersistenciaException; // corresponde al agregar
+    void insertar(Alumno nuevo) throws SQLException; // corresponde al agregar
 
-    void actualizar(Alumno alumno) throws PersistenciaException;
+    void actualizar(Alumno alumno) throws SQLException;
 
-    void eliminar(String rut) throws PersistenciaException;
+    void eliminar(String rut) throws SQLException;
 
 
 }
