@@ -7,13 +7,13 @@ import java.util.List;
 
 public interface ClaseDAO {
 
-    List<Clase> obtenerTodos() throws PersistenciaException;
+    List<Clase> listar() throws SQLException;
 
-    void insertar(Clase clase) throws PersistenciaException;
+    void insertar(Clase clase) throws SQLException;
 
-    void actualizar(Clase clase) throws PersistenciaException;
+    void actualizar(Clase clase) throws SQLException;
 
-    void eliminar(String codigo) throws PersistenciaException;
+    void eliminar(String codigo) throws SQLException;
 
 
 

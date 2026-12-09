@@ -13,7 +13,7 @@ import java.util.List;
 public class AlumnoDAOMySQL implements AlumnoDAO{
 
     @Override
-    public List<Alumno> obtenerTodos() throws PersistenciaException {
+    public List<Alumno> listar() throws SQLException {
         try (Connection con = ConexionBD.getConnection()){
             String sql = "SELECT * FROM ALUMNO";
             try (PreparedStatement ps = con.prepareStatement(sql)){
@@ -35,13 +35,13 @@ public class AlumnoDAOMySQL implements AlumnoDAO{
 
             }
 
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener: " +e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al listar Alumno " );
         }
     }
 
     @Override
-    public void insertar(Alumno alumno) throws PersistenciaException {
+    public void insertar(Alumno alumno) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "INSERT INTO alumno VALUES (?,?,?)";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -50,14 +50,14 @@ public class AlumnoDAOMySQL implements AlumnoDAO{
                 ps.setString(3, alumno.getTelefono());
                 ps.executeUpdate();
             }
-        } catch (SQLException e) {
-            throw new PersistenciaException("Error al insertar el alumno: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al insertar el alumno " );
         }
 
     }
 
     @Override
-    public void actualizar(Alumno alumno) throws PersistenciaException {
+    public void actualizar(Alumno alumno) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "UPDATE alumno SET nombre = ?, telefono = ? WHERE rut = ?";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -68,22 +68,22 @@ public class AlumnoDAOMySQL implements AlumnoDAO{
                 ps.setString(3, alumno.getTelefono());
                 ps.executeUpdate();
             }
-        } catch (SQLException e) {
-            throw new PersistenciaException("Error al actualizar el alumno: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al actualizar el alumno " );
         }
 
     }
 
     @Override
-    public void eliminar(String rut) throws PersistenciaException {
+    public void eliminar(String rut) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "DELETE FROM alumno WHERE rut = ?";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 ps.setString(1, rut);
                 ps.executeUpdate();
             }
-        } catch (SQLException e) {
-            throw new PersistenciaException("Error al eliminar el alumno: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar el alumno " );
         }
     }
 }

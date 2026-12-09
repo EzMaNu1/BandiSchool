@@ -16,7 +16,7 @@ import java.util.List;
 public class ClaseDAOMySQL implements ClaseDAO{
 
     @Override
-    public List<Clase> obtenerTodos() throws PersistenciaException {
+    public List<Clase> listar() throws SQLException {
         try (Connection con = ConexionBD.getConnection()){
             String sql = "SELECT * FROM CLASE";
             try (PreparedStatement ps = con.prepareStatement(sql)){
@@ -70,13 +70,13 @@ public class ClaseDAOMySQL implements ClaseDAO{
 
             }
 
-        } catch (SQLException e) {
-            throw new PersistenciaException("Error al obtener las clases: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al listar las clases" );
         }
     }
 
     @Override
-    public void insertar(Clase clase) throws PersistenciaException {
+    public void insertar(Clase clase) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "INSERT INTO CLASE VALUES (?,?,?,?,?,?,?,?,?,?)";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -104,8 +104,8 @@ public class ClaseDAOMySQL implements ClaseDAO{
 
 
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al insertar clases:" +e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al insertar clases" );
         }
 
 
@@ -113,7 +113,7 @@ public class ClaseDAOMySQL implements ClaseDAO{
     }
 
     @Override
-    public void actualizar(Clase clase) throws PersistenciaException {
+    public void actualizar(Clase clase) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "UPDATE clase SET fecha = ?, duracion = ?, id_tipo = ?, estado = ?, " +
                     "rut_alumno = ?, tipo_guitarra = ?, modalidad = ?, nivel = ?, sala_practica = ? " +
@@ -141,8 +141,8 @@ public class ClaseDAOMySQL implements ClaseDAO{
                 ps.setString(10, clase.getCodigo());
                 ps.executeUpdate();
             }
-        } catch (SQLException e) {
-            throw new PersistenciaException("Error al actualizar la clase: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al actualizar la clase " );
         }
 
 
@@ -150,14 +150,14 @@ public class ClaseDAOMySQL implements ClaseDAO{
     }
 
     @Override
-    public void eliminar(String codigo) throws PersistenciaException {
+    public void eliminar(String codigo) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "DELETE FROM CLASE WHERE CODIGO = ?";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 ps.setString(1, codigo);
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al eliminar la clase: " +e.getMessage() );
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar la clase " );
         }
 
 
