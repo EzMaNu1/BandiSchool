@@ -27,7 +27,6 @@ CREATE TABLE clase (
     sala_practica       BOOLEAN,
     
     FOREIGN KEY (id_tipo) REFERENCES tipo_clase (id_tipo),
-    FOREIGN KEY (id_estado) REFERENCES estado (id_estado),
     FOREIGN KEY (rut_alumno) REFERENCES alumno (rut)
 );
 
