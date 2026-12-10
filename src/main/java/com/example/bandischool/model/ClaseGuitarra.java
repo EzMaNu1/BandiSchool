@@ -17,6 +17,14 @@ public class ClaseGuitarra extends Clase{
     }
 
     public void setTipoGuitarra(String tipoGuitarra) {
+        if(tipoGuitarra == null || tipoGuitarra.isEmpty()){
+            throw new IllegalArgumentException("ERROR: Debes ingresar un tipo de guitarra!.");
+
+        }
+        if (!"Acústica".equalsIgnoreCase(tipoGuitarra) && !"Eléctrica".equalsIgnoreCase(tipoGuitarra)) {
+            throw new IllegalArgumentException("ERROR: Tipo de guitarra inválido.");
+
+        }
         this.tipoGuitarra = tipoGuitarra;
     }
 
@@ -29,7 +37,15 @@ public class ClaseGuitarra extends Clase{
     }
 
     @Override
-    public double calcularCosto() {
+    public double recargo() {
+        if (modalidad == true) { //si la modalidad es true = significa que es a domicilio por ende se le hace un recargo
+            return 4000;
+        }
         return 0;
+    }
+
+    @Override
+    public double calcularCosto() {
+        return (getDuracionHoras() * 12000) + recargo();
     }
 }

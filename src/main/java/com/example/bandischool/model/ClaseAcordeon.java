@@ -16,6 +16,14 @@ public class ClaseAcordeon  extends Clase {
     }
 
     public void setNivel(String nivel) {
+        if (nivel == null || nivel.isEmpty()) {
+            throw new IllegalArgumentException("ERROR: Debes seleccionar un nivel!.");
+        }
+        if (!"inicial".equalsIgnoreCase(nivel)
+                && !"intermedio".equalsIgnoreCase(nivel)
+                && !"avanzado".equalsIgnoreCase(nivel)) {
+            throw new IllegalArgumentException("ERROR: Nivel inválido.");
+        }
         this.nivel = nivel;
     }
 
@@ -26,15 +34,18 @@ public class ClaseAcordeon  extends Clase {
     public void setSalaPractica(boolean salaPractica) {
         this.salaPractica = salaPractica;
     }
+    @Override
+    public double recargo() {
+        if("avanzado".equalsIgnoreCase(nivel)){
+            return 5000;
+        }
+        return 0;
+    }
 
     @Override
     public double calcularCosto() {
-        return 0;
+        return (getDuracionHoras() * 15000)+ recargo();
     }
 
-    @Override
-    public double recargo() {
 
-        return 0;
-    }
 }
