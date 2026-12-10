@@ -16,6 +16,10 @@ public class Alumno {
     }
 
     public void setRut(String rut) {
+        if(rut == null || rut.isEmpty()){
+            throw new IllegalArgumentException("ERROR: El rut es obligatorio!.");
+
+        }
         this.rut = rut;
     }
 
@@ -24,6 +28,9 @@ public class Alumno {
     }
 
     public void setNombre(String nombre) {
+        if(nombre == null || nombre.isEmpty()){
+            throw new IllegalArgumentException("ERROR: El nombre es obligatorio!.");
+        }
         this.nombre = nombre;
     }
 
@@ -32,6 +39,10 @@ public class Alumno {
     }
 
     public void setTelefono(String telefono) {
+        if(telefono == null || telefono.isEmpty()){
+            throw new IllegalArgumentException("ERROR: El telefono es obligatorio (+569 --------)");
+
+        }
         this.telefono = telefono;
     }
 }

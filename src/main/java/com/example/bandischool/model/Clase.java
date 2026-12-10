@@ -25,6 +25,9 @@ public abstract class Clase implements ConRecargo{
     }
 
     public void setAlumno(Alumno alumno) {
+        if(alumno == null){
+            throw new IllegalArgumentException("ERROR: Debes ingresar un alumno valido!.");
+        }
         this.alumno = alumno;
     }
 
@@ -33,6 +36,9 @@ public abstract class Clase implements ConRecargo{
     }
 
     public void setFecha(String fecha) {
+        if(fecha == null || fecha.isEmpty()){
+            throw new IllegalArgumentException("ERROR: Ingrese una fecha valida (DD/MM/AAAA)!.");
+        }
         this.fecha = fecha;
     }
 
@@ -41,6 +47,9 @@ public abstract class Clase implements ConRecargo{
     }
 
     public void setDuracionHoras(int duracionHoras) {
+        if(duracionHoras < 1 || duracionHoras >4){
+            throw new IllegalArgumentException("ERROR: La duración debe estar entre 1 y 4 horas!.");
+        }
         this.duracionHoras = duracionHoras;
     }
 
@@ -49,6 +58,9 @@ public abstract class Clase implements ConRecargo{
     }
 
     public void setEstado(String estado) {
+        if(estado == null){
+            throw new IllegalArgumentException("ERROR: Selecciona un estado valido!.");
+        }
         this.estado = estado;
     }
 
