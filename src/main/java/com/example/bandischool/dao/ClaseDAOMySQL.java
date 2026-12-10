@@ -76,19 +76,19 @@ public class ClaseDAOMySQL implements ClaseDAO{
     }
 
     @Override
-    public void insertar(Clase clase) throws SQLException {
+    public void insertar(Clase nueva) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "INSERT INTO CLASE VALUES (?,?,?,?,?,?,?,?,?,?)";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
-                ps.setString(1, clase.getCodigo());
-                ps.setString(2,clase.getFecha());
-                ps.setInt(3,clase.getDuracionHoras());
-                ps.setString(5, clase.getEstado());
-                ps.setString(6, clase.getAlumno().getRut());
-                if (clase instanceof ClaseGuitarra){
+                ps.setString(1, nueva.getCodigo());
+                ps.setString(2,nueva.getFecha());
+                ps.setInt(3,nueva.getDuracionHoras());
+                ps.setString(5, nueva.getEstado());
+                ps.setString(6, nueva.getAlumno().getRut());
+                if (nueva instanceof ClaseGuitarra){
                     ps.setInt(4,1);
-                    ps.setString(7, ((ClaseGuitarra) clase).getTipoGuitarra());
-                    ps.setBoolean(8 , ((ClaseGuitarra) clase).isModalidad() );
+                    ps.setString(7, ((ClaseGuitarra) nueva).getTipoGuitarra());
+                    ps.setBoolean(8 , ((ClaseGuitarra) nueva).isModalidad() );
                     ps.setString(9, null);
                     ps.setString(10, null);
 
@@ -96,8 +96,8 @@ public class ClaseDAOMySQL implements ClaseDAO{
                     ps.setInt(4,2);
                     ps.setString(7, null);
                     ps.setString(8, null);
-                    ps.setString(9, ((ClaseAcordeon)clase).getNivel());
-                    ps.setBoolean(10, ((ClaseAcordeon)clase).isSalaPractica());
+                    ps.setString(9, ((ClaseAcordeon)nueva).getNivel());
+                    ps.setBoolean(10, ((ClaseAcordeon)nueva).isSalaPractica());
 
                 }
                 ps.executeUpdate();

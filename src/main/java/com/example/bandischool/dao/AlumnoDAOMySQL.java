@@ -41,13 +41,13 @@ public class AlumnoDAOMySQL implements AlumnoDAO{
     }
 
     @Override
-    public void insertar(Alumno alumno) throws SQLException {
+    public void insertar(Alumno nuevo) throws SQLException {
         try (Connection con = ConexionBD.getConnection()) {
             String sql = "INSERT INTO alumno VALUES (?,?,?)";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
-                ps.setString(1, alumno.getRut());
-                ps.setString(2, alumno.getNombre());
-                ps.setString(3, alumno.getTelefono());
+                ps.setString(1, nuevo.getRut());
+                ps.setString(2, nuevo.getNombre());
+                ps.setString(3, nuevo.getTelefono());
                 ps.executeUpdate();
             }
         } catch (Exception e) {

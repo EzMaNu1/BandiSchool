@@ -9,7 +9,7 @@ public interface ClaseDAO {
 
     List<Clase> listar() throws SQLException;
 
-    void insertar(Clase clase) throws SQLException;
+    void insertar(Clase nueva) throws SQLException;
 
     void actualizar(Clase clase) throws SQLException;
 
