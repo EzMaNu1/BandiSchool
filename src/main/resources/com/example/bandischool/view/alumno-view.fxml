@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="553.0" prefWidth="943.0" style="-fx-background-color: #E1C49C;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bandischool.controller.AlumnoViewController">
    <children>
       <Label layoutX="14.0" layoutY="14.0" text="BandiSchool">
@@ -38,12 +37,12 @@
                </font>
             </Label>
             <TextField fx:id="txtTelefono" layoutX="14.0" layoutY="261.0" promptText="+56 9 4366 9623" />
-            <Button layoutX="15.0" layoutY="327.0" mnemonicParsing="false" onAction="#btnAgregarOnAction" style="-fx-background-color: #D5770D; -fx-background-radius: 7;" text="Agregar" textFill="WHITE" />
+            <Button layoutX="15.0" layoutY="327.0" mnemonicParsing="false" onAction="#btnAgregarOnAction" style="-fx-background-color: #1ED760; -fx-background-radius: 7;" text="Agregar" />
             <Button layoutX="88.0" layoutY="327.0" mnemonicParsing="false" onAction="#btnActualizarOnAction" style="-fx-background-color: #3D5A84; -fx-background-radius: 7;" text="Actualizar" textFill="WHITE" />
             <Button layoutX="180.0" layoutY="327.0" mnemonicParsing="false" onAction="#btnEliminarOnAction" style="-fx-background-color: #FDE6E4; -fx-background-radius: 7;" text="Eliminar" textFill="RED" />
          </children>
       </Pane>
-      <Label text="Label" />
+      <Label fx:id="lblMensaje" layoutX="44.0" layoutY="516.0" text="Mensaje" />
       <Pane layoutX="372.0" layoutY="87.0" prefHeight="420.0" prefWidth="550.0" style="-fx-background-color: #F0DED0; -fx-background-radius: 25;">
          <children>
             <TableView fx:id="tableAlumno" layoutX="14.0" layoutY="68.0" prefHeight="330.0" prefWidth="525.0" style="-fx-background-color: #F0DED0; -fx-background-radius: 7;">
@@ -60,5 +59,6 @@
             </Label>
          </children>
       </Pane>
+      <Button layoutX="771.0" layoutY="20.0" mnemonicParsing="false" onAction="#btnVolverOnAction" prefHeight="25.0" prefWidth="158.0" style="-fx-background-color: #D5770D; -fx-background-radius: 7;" text="Volver Registro de Clases" textFill="WHITE" />
    </children>
 </AnchorPane>
