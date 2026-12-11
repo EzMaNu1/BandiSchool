@@ -155,6 +155,7 @@ public class ClaseDAOMySQL implements ClaseDAO{
             String sql = "DELETE FROM CLASE WHERE CODIGO = ?";
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 ps.setString(1, codigo);
+                ps.executeUpdate();
             }
         } catch (Exception e) {
             throw new RuntimeException("Error al eliminar la clase " );
