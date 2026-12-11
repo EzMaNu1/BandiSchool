@@ -4,7 +4,9 @@ import com.example.bandischool.dao.AlumnoDAO;
 import com.example.bandischool.dao.AlumnoDAOMySQL;
 import com.example.bandischool.model.Alumno;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -12,9 +14,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-
-
-import java.awt.event.ActionEvent;
 import java.sql.SQLException;
 
 public class AlumnoViewController {
@@ -45,8 +44,8 @@ public class AlumnoViewController {
     @FXML
     private void initialize(){
         colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
-        colRut.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colRut.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
 
         tableAlumno.setPlaceholder(new Label("No hay alumnos para mostrar."));
 

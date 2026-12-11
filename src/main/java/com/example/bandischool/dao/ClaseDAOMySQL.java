@@ -17,61 +17,50 @@ public class ClaseDAOMySQL implements ClaseDAO{
 
     @Override
     public List<Clase> listar() throws SQLException {
-        try (Connection con = ConexionBD.getConnection()){
-            String sql = "SELECT * FROM CLASE";
-            try (PreparedStatement ps = con.prepareStatement(sql)){
-                List<Clase>clases = new ArrayList<>();
+        try (Connection con = ConexionBD.getConnection()) {
+            String sql = "SELECT c.*, a.rut, a.nombre, a.telefono " +
+                    "FROM CLASE c JOIN ALUMNO a ON c.rut_alumno = a.rut";
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                List<Clase> clases = new ArrayList<>();
 
-                try (ResultSet rs = ps.executeQuery()){
-                    while (rs.next()){
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
                         Alumno alumno = new Alumno(
                                 rs.getString("rut"),
                                 rs.getString("nombre"),
                                 rs.getString("telefono")
-
                         );
                         Clase nueva;
 
                         String tipo = rs.getString("id_tipo");
-                        if (tipo.equalsIgnoreCase("Guitarra")){
+                        if (tipo.equalsIgnoreCase("Guitarra")) {
                             nueva = new ClaseGuitarra(
                                     rs.getString("codigo"),
                                     alumno,
                                     rs.getString("fecha"),
-                                    rs.getInt("duracionHoras"),
+                                    rs.getInt("duracion"),
                                     rs.getString("estado"),
                                     rs.getString("tipo_guitarra"),
                                     rs.getBoolean("modalidad")
-
                             );
                         } else {
                             nueva = new ClaseAcordeon(
                                     rs.getString("codigo"),
                                     alumno,
                                     rs.getString("fecha"),
-                                    rs.getInt("duracionHoras"),
+                                    rs.getInt("duracion"),
                                     rs.getString("estado"),
                                     rs.getString("nivel"),
-                                    rs.getBoolean("salaPractica")
-
+                                    rs.getBoolean("sala_practica")
                             );
-
-
-
                         }
                         clases.add(nueva);
-
-
-
                     }
                     return clases;
-
                 }
-
             }
-
         } catch (Exception e) {
-            throw new RuntimeException("Error al listar las clases" );
+            throw new RuntimeException("Error al listar las clases", e);
         }
     }
 

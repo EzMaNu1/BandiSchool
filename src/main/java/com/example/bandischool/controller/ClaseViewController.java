@@ -14,8 +14,7 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
+
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -101,65 +100,71 @@ public class ClaseViewController {
 
 
     @FXML
-    public void initialize()throws SQLException{
-         cargarAlumnos();
-        comboTipo.setDisable(true);
-        checkModalidad.setDisable(true);
-        comboNivel.setDisable(true);
-        checkSala.setDisable(true);
+    public void initialize(){
+        try {
+            cargarAlumnos();
+            comboTipo.setDisable(true);
+            checkModalidad.setDisable(true);
+            comboNivel.setDisable(true);
+            checkSala.setDisable(true);
 
-        comboInstrumento.setItems(FXCollections.observableArrayList("Guitarra", "Acordeón"));
-        comboTipo.setItems(FXCollections.observableArrayList("Acústica", "Eléctrica"));
-        comboNivel.setItems(FXCollections.observableArrayList("Inicial", "Intermedio", "Avanzado"));
+            comboInstrumento.setItems(FXCollections.observableArrayList("Guitarra", "Acordeón"));
+            comboTipo.setItems(FXCollections.observableArrayList("Acústica", "Eléctrica"));
+            comboNivel.setItems(FXCollections.observableArrayList("Inicial", "Intermedio", "Avanzado"));
 
-        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        colAlumno.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getAlumno().getNombre()));
-        colInstrumento.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getClass().getSimpleName()));
-        colTipoNivel.setCellValueFactory(cell -> {
-            Clase clase = cell.getValue();
-            if (clase instanceof ClaseGuitarra g) {
-                return new SimpleStringProperty(g.getTipoGuitarra());
-            } else if (clase instanceof ClaseAcordeon a) {
-                return new SimpleStringProperty(a.getNivel());
-            }
-            return new SimpleStringProperty("");
-        });
-        colCosto.setCellValueFactory(cell -> new SimpleDoubleProperty(cell.getValue().calcularCosto()).asObject());
-        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        colFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
-        colHora.setCellValueFactory(new PropertyValueFactory<>("duracionHoras"));
-        tablaClases.getItems().setAll(claseDAO.listar());
+            colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+            colAlumno.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getAlumno().getNombre()));
+            colInstrumento.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getClass().getSimpleName()));
+            colTipoNivel.setCellValueFactory(cell -> {
+                Clase clase = cell.getValue();
+                if (clase instanceof ClaseGuitarra g) {
+                    return new SimpleStringProperty(g.getTipoGuitarra());
+                } else if (clase instanceof ClaseAcordeon a) {
+                    return new SimpleStringProperty(a.getNivel());
+                }
+                return new SimpleStringProperty("");
+            });
+            colCosto.setCellValueFactory(cell -> new SimpleDoubleProperty(cell.getValue().calcularCosto()).asObject());
+            colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+            colFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
+            colHora.setCellValueFactory(new PropertyValueFactory<>("duracionHoras"));
+            tablaClases.getItems().setAll(claseDAO.listar());
 
-        tablaClases.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                rellenarCampos(newVal);
-            }
-        });
+            tablaClases.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+                if (newVal != null) {
+                    rellenarCampos(newVal);
+                }
+            });
 
 
-        comboInstrumento.valueProperty().addListener((obs, valorAnterior, valorNuevo) -> {
-            if (valorNuevo == null) {
-                comboTipo.setDisable(true);
-                checkModalidad.setDisable(true);
-                comboNivel.setDisable(true);
-                checkSala.setDisable(true);
-                return;
-            }
+            comboInstrumento.valueProperty().addListener((obs, valorAnterior, valorNuevo) -> {
+                if (valorNuevo == null) {
+                    comboTipo.setDisable(true);
+                    checkModalidad.setDisable(true);
+                    comboNivel.setDisable(true);
+                    checkSala.setDisable(true);
+                    return;
+                }
 
-            boolean guitarra = valorNuevo.equalsIgnoreCase("Guitarra");
-            comboTipo.setDisable(!guitarra);
-            checkModalidad.setDisable(!guitarra);
-            comboNivel.setDisable(guitarra);
-            checkSala.setDisable(guitarra);
+                boolean guitarra = valorNuevo.equalsIgnoreCase("Guitarra");
+                comboTipo.setDisable(!guitarra);
+                checkModalidad.setDisable(!guitarra);
+                comboNivel.setDisable(guitarra);
+                checkSala.setDisable(guitarra);
 
-            if (guitarra) {
-                comboNivel.setValue(null);
-                checkSala.setSelected(false);
-            } else {
-                comboTipo.setValue(null);
-                checkModalidad.setSelected(false);
-            }
-        });
+                if (guitarra) {
+                    comboNivel.setValue(null);
+                    checkSala.setSelected(false);
+                } else {
+                    comboTipo.setValue(null);
+                    checkModalidad.setSelected(false);
+                }
+            });
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
 
 
 
@@ -241,7 +246,9 @@ public class ClaseViewController {
 
             claseDAO.insertar(nueva);
             tablaClases.getItems().setAll(claseDAO.listar());
+            tablaClases.setItems(FXCollections.observableList(claseDAO.listar()));
             mostrarMensaje("Clase agregada correctamente!.");
+
         } catch (NumberFormatException e) {
             mostrarMensaje("Ingrese un número válido en horas!.");
         } catch (IllegalArgumentException e) {
@@ -249,6 +256,7 @@ public class ClaseViewController {
         } catch (SQLException | RuntimeException e) {
             mostrarMensaje("Error al agregar la clase!.");
         }
+
     }
 
 
