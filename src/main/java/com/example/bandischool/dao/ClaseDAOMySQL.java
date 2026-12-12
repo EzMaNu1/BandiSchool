@@ -33,7 +33,7 @@ public class ClaseDAOMySQL implements ClaseDAO{
                         Clase nueva;
 
                         String tipo = rs.getString("id_tipo");
-                        if (tipo.equalsIgnoreCase("Guitarra")) {
+                        if ("1".equals(tipo)) {
                             nueva = new ClaseGuitarra(
                                     rs.getString("codigo"),
                                     alumno,

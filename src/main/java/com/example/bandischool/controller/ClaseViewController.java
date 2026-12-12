@@ -214,15 +214,18 @@ public class ClaseViewController {
                 mostrarMensaje("Seleccione un instrumento!.");
                 return;
             }
+
+
             if (comboAlumno.getValue() == null) {
                 mostrarMensaje("Seleccione un alumno!.");
                 return;
             }
 
+
             int horas = Integer.parseInt(txtHoras.getText());
             Clase nueva;
 
-            if (comboInstrumento.getValue().equalsIgnoreCase("Guitarra")) {
+            if (comboInstrumento.getValue().equalsIgnoreCase("Guitarra")){
                 nueva = new ClaseGuitarra(
                         txtCodigo.getText(),
                         comboAlumno.getValue(),
