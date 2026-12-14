@@ -8,6 +8,8 @@ import com.example.bandischool.model.Alumno;
 import com.example.bandischool.model.Clase;
 import com.example.bandischool.model.ClaseAcordeon;
 import com.example.bandischool.model.ClaseGuitarra;
+import com.example.bandischool.repository.AlumnoRepository;
+import com.example.bandischool.repository.ClaseRepository;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -70,8 +72,8 @@ public class ClaseViewController {
     @FXML
     private Label lblMensaje;
 
-    ClaseDAO claseDAO = new ClaseDAOMySQL();
-    AlumnoDAO alumnoDAO = new AlumnoDAOMySQL();
+    ClaseRepository claseRepository = new ClaseRepository();
+    AlumnoRepository alumnoRepository = new AlumnoRepository();
 
 
 
@@ -92,8 +94,8 @@ public class ClaseViewController {
             }
         });
         try {
-            comboAlumno.getItems().setAll(alumnoDAO.listar());
-        } catch (SQLException se) {
+            comboAlumno.getItems().setAll(alumnoRepository.listar());
+        } catch (RuntimeException e) {
             mostrarMensaje("No se pudieron cargar los alumnos!.");
         }
     }
@@ -128,7 +130,7 @@ public class ClaseViewController {
             colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
             colFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
             colHora.setCellValueFactory(new PropertyValueFactory<>("duracionHoras"));
-            tablaClases.getItems().setAll(claseDAO.listar());
+            tablaClases.getItems().setAll(claseRepository.listar());
 
             tablaClases.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
                 if (newVal != null) {
@@ -161,7 +163,7 @@ public class ClaseViewController {
                 }
             });
 
-        } catch (SQLException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
 
@@ -221,8 +223,30 @@ public class ClaseViewController {
                 return;
             }
 
+            if (txtCodigo.getText() == null || txtCodigo.getText().trim().isEmpty()) {
+                mostrarMensaje("Ingrese el código de la clase!.");
+                return;
+            }
+            if (txtFecha.getText() == null || txtFecha.getText().trim().isEmpty()) {
+                mostrarMensaje("Ingrese la fecha de la clase!.");
+                return;
+            }
+            if (txtHoras.getText() == null || txtHoras.getText().trim().isEmpty()) {
+                mostrarMensaje("Ingrese las horas de clase!.");
+                return;
+            }
 
             int horas = Integer.parseInt(txtHoras.getText());
+
+            if (comboInstrumento.getValue().equalsIgnoreCase("Guitarra") && comboTipo.getValue() == null) {
+                mostrarMensaje("Seleccione el tipo de guitarra!.");
+                return;
+            }
+            if (!comboInstrumento.getValue().equalsIgnoreCase("Guitarra") && comboNivel.getValue() == null) {
+                mostrarMensaje("Seleccione el nivel de acordeón!.");
+                return;
+            }
+
             Clase nueva;
 
             if (comboInstrumento.getValue().equalsIgnoreCase("Guitarra")){
@@ -246,18 +270,42 @@ public class ClaseViewController {
                         checkSala.isSelected()
                 );
             }
+            if (!"Realizada".equalsIgnoreCase(nueva.getEstado())) {
+                boolean esGuitarra = nueva instanceof ClaseGuitarra;
+                int limite = esGuitarra ? 6 : 4;
+                String tipoNombre = esGuitarra ? "Guitarra" : "Acordeón";
+                int cantidadActiva = 0;
 
-            claseDAO.insertar(nueva);
-            tablaClases.getItems().setAll(claseDAO.listar());
-            tablaClases.setItems(FXCollections.observableList(claseDAO.listar()));
+                for (Clase c : claseRepository.listar()) {
+                    if ("Realizada".equalsIgnoreCase(c.getEstado())) {
+                        continue;
+                    }
+                    if (esGuitarra && c instanceof ClaseGuitarra) {
+                        cantidadActiva++;
+                    } else if (!esGuitarra && c instanceof ClaseAcordeon) {
+                        cantidadActiva++;
+                    }
+                }
+
+                if (cantidadActiva >= limite) {
+                    mostrarMensaje("No se puede registrar la clase: capacidad máxima de "
+                            + limite + " clases de " + tipoNombre
+                            + " alcanzada (sin contar las realizadas).");
+                    return;
+                }
+            }
+
+            claseRepository.insertar(nueva);
+            tablaClases.getItems().setAll(claseRepository.listar());
+            //tablaClases.setItems(FXCollections.observableList(claseRepository.listar()));
             mostrarMensaje("Clase agregada correctamente!.");
 
         } catch (NumberFormatException e) {
             mostrarMensaje("Ingrese un número válido en horas!.");
         } catch (IllegalArgumentException e) {
             mostrarMensaje(e.getMessage());
-        } catch (SQLException | RuntimeException e) {
-            mostrarMensaje("Error al agregar la clase!.");
+        } catch (Exception e) {
+            mostrarMensaje(e.getMessage());
         }
 
     }
@@ -312,14 +360,14 @@ public class ClaseViewController {
                 );
             }
 
-            claseDAO.actualizar(actualizada);
-            tablaClases.getItems().setAll(claseDAO.listar());
+            claseRepository.actualizar(actualizada);
+            tablaClases.getItems().setAll(claseRepository.listar());
             mostrarMensaje("Clase actualizada correctamente!.");
         } catch (NumberFormatException e) {
             mostrarMensaje("Ingrese un número válido en horas!.");
         } catch (IllegalArgumentException e) {
             mostrarMensaje(e.getMessage());
-        } catch (SQLException | RuntimeException e) {
+        } catch (Exception e) {
             mostrarMensaje("Error al actualizar la clase!.");
         }
     }
@@ -334,10 +382,10 @@ public class ClaseViewController {
         }
 
         try {
-            claseDAO.eliminar(seleccionada.getCodigo());
-            tablaClases.getItems().setAll(claseDAO.listar());
+            claseRepository.eliminar(seleccionada.getCodigo());
+            tablaClases.getItems().setAll(claseRepository.listar());
             mostrarMensaje("Clase eliminada correctamente!.");
-        } catch (SQLException se) {
+        } catch (Exception e) {
             mostrarMensaje("Error al eliminar la clase!.");
         }
     }

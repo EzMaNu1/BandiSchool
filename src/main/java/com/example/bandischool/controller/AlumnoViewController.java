@@ -3,6 +3,7 @@ package com.example.bandischool.controller;
 import com.example.bandischool.dao.AlumnoDAO;
 import com.example.bandischool.dao.AlumnoDAOMySQL;
 import com.example.bandischool.model.Alumno;
+import com.example.bandischool.repository.AlumnoRepository;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,7 +19,7 @@ import java.sql.SQLException;
 
 public class AlumnoViewController {
 
-    private final AlumnoDAO dao = new AlumnoDAOMySQL();
+    AlumnoRepository dao = new AlumnoRepository();
 
 
     @FXML
@@ -76,7 +77,7 @@ public class AlumnoViewController {
 
         }catch (IllegalArgumentException e) {
             mostrarMensaje(e.getMessage(), true);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             throw new RuntimeException("Error al agregar: " + e.getMessage(), e);
         }
 
@@ -103,7 +104,7 @@ public class AlumnoViewController {
             mostrarMensaje("Alumno actualizado ", false);
         } catch (IllegalArgumentException e) {
             mostrarMensaje(e.getMessage(), true);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             throw new RuntimeException("Error al actualizar: " + e.getMessage(), e);
         }
 
@@ -121,7 +122,7 @@ public class AlumnoViewController {
             limpiarF();
             mostrarMensaje("Alumno " + seleccionado.getNombre() + " eliminado correctamente.", false);
 
-        } catch (SQLException e) {
+        } catch (Exception e) {
             throw new RuntimeException("Error al eliminar Alumno"+e);
         }
 
@@ -134,7 +135,7 @@ public class AlumnoViewController {
         try {
             tableAlumno.setItems(FXCollections.observableList(dao.listar()));
 
-        } catch (SQLException e) {
+        } catch (Exception e) {
             throw new RuntimeException("Error al cargar tabla "+ e.getMessage(),e);
         }
 
@@ -173,7 +174,7 @@ public class AlumnoViewController {
             }
             return false;
 
-        } catch (SQLException e) {
+        } catch (Exception e) {
             throw new RuntimeException("Error al verificar rut " + e);
         }
     }

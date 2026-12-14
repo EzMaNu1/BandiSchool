@@ -44,10 +44,10 @@ public class ClaseRepository {
                 throw new RuntimeException("El alumno ya alcanzó el máximo de 4 clases registradas.");
             }
             if (nueva instanceof ClaseGuitarra && !"Realizada".equalsIgnoreCase(nueva.getEstado()) && guitarraActivas >= 6) {
-                throw new RuntimeException("Se alcanzó el máximo de 6 clases de guitarra.");
+                throw new RuntimeException("No se puede registrar: se alcanzó el máximo de 6 clases de guitarra.");
             }
             if (nueva instanceof ClaseAcordeon && !"Realizada".equalsIgnoreCase(nueva.getEstado()) && acordeonActivas >= 4) {
-                throw new RuntimeException("Se alcanzó el máximo de 4 clases de acordeón.");
+                throw new RuntimeException("No se puede registrar: se alcanzó el máximo de 4 clases de acordeón.");
             }
 
             dao.insertar(nueva);
@@ -73,9 +73,5 @@ public class ClaseRepository {
             throw new RuntimeException("Error al eliminar clase: "+ e);
         }
     }
-
-
-
-
 
 }

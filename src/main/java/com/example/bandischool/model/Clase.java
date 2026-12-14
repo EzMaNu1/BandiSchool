@@ -10,7 +10,7 @@ public abstract class Clase implements ConRecargo{
 
     protected Clase(String codigo, Alumno alumno, String fecha, int duracionHoras, String estado) {
         if (codigo == null || !codigo.matches("^CLS-\\d{4}$")) {
-            throw new IllegalArgumentException("ERROR: El código debe tener el formato CLS-0000.");
+            throw new IllegalArgumentException("ERROR: Ingrese el codigo en formato: CLS-0000.");
         }
         this.codigo = codigo;
         this.alumno = alumno;

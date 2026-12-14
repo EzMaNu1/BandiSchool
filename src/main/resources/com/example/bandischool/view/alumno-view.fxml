@@ -42,7 +42,10 @@
             <Button layoutX="180.0" layoutY="327.0" mnemonicParsing="false" onAction="#btnEliminarOnAction" style="-fx-background-color: #FDE6E4; -fx-background-radius: 7;" text="Eliminar" textFill="RED" />
          </children>
       </Pane>
-      <Label fx:id="lblMensaje" layoutX="44.0" layoutY="516.0" text="Mensaje" />
+      <Label fx:id="lblMensaje" layoutX="44.0" layoutY="516.0" prefHeight="30.0" prefWidth="470.0" text="Registra tu alumno para aprende musica!!">
+         <font>
+            <Font size="17.0" />
+         </font></Label>
       <Pane layoutX="372.0" layoutY="87.0" prefHeight="420.0" prefWidth="550.0" style="-fx-background-color: #F0DED0; -fx-background-radius: 25;">
          <children>
             <TableView fx:id="tableAlumno" layoutX="14.0" layoutY="68.0" prefHeight="330.0" prefWidth="525.0" style="-fx-background-color: #F0DED0; -fx-background-radius: 7;">

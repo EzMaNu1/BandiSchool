@@ -7,10 +7,10 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class BandischoolApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com/example/bandischool/view/clase-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(BandischoolApplication.class.getResource("/com/example/bandischool/view/clase-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1156, 553);
         stage.setTitle("Registro de clases BandiSchool");
         stage.setScene(scene);
