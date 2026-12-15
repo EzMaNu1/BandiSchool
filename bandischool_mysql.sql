@@ -33,4 +33,3 @@ CREATE TABLE clase (
 INSERT INTO tipo_clase (id_tipo, nombre) VALUES
     (1, 'Guitarra'),
     (2, 'Acordeon');
-
