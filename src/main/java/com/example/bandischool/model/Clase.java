@@ -12,6 +12,9 @@ public abstract class Clase implements ConRecargo{
         if (codigo == null || !codigo.matches("^CLS-\\d{4}$")) {
             throw new IllegalArgumentException("ERROR: Ingrese el codigo en formato: CLS-0000.");
         }
+        if (duracionHoras < 1 || duracionHoras > 4) {
+            throw new IllegalArgumentException("ERROR: La duración debe estar entre 1 y 4 horas!");
+        }
         this.codigo = codigo;
         this.alumno = alumno;
         this.fecha = fecha;

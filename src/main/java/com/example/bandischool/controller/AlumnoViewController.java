@@ -95,7 +95,7 @@ public class AlumnoViewController {
                 mostrarMensaje("Ya existe un Alumno con el RUT " + datos.getRut()+".", true);
                 return;
             }
-            seleccionado.setRut(datos.getRut());
+
             seleccionado.setNombre(datos.getNombre());
             seleccionado.setTelefono(datos.getTelefono());
             dao.actualizar(seleccionado);
